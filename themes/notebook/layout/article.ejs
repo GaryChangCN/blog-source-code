@@ -2,8 +2,10 @@
   <header class="page-head">
     <p class="eyebrow"><%= is_post() ? 'JOURNAL / ARTICLE' : 'PERSONAL SITE' %></p>
     <h1><%= page.title %></h1>
-    <% if (is_post()) { %><time datetime="<%= date_xml(page.date) %>"><%= date(page.date) %></time><% } %>
+    <% if (is_post()) { %><time datetime="<%= notebook_date(page) %>"><%= notebook_date(page) %></time><% } %>
   </header>
+  <% const outline = is_post() ? toc(page.content, { list_number: false, min_depth: 2, max_depth: 3 }) : ''; %>
+  <% if (outline) { %><details class="article-outline" open><summary>本文目录</summary><nav aria-label="本文目录"><%- outline %></nav></details><% } %>
   <div class="prose"><%- page.content %></div>
   <% if (page.tags && page.tags.length) { %>
     <ul class="tags" aria-label="文章标签"><% page.tags.each((tag) => { %><li><a href="<%= url_for(tag.path) %>"><%= tag.name %></a></li><% }); %></ul>
