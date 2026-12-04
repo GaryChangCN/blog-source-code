@@ -1,0 +1,2 @@
+<header class="page-head"><p class="eyebrow">JOURNAL / TOPICS</p><h1><%= heading %></h1></header>
+<ul class="tags"><% entries.each(entry => { %><li><a href="<%= url_for(entry.path) %>"><%= entry.name %> <span class="muted">· <%= entry.length %></span></a></li><% }); %></ul>
