@@ -1,0 +1,11 @@
+projects:
+  - name: HarmoSail
+    label: HARMONYOS / LINUX
+    summary: 在 HarmonyOS 上运行 Debian Linux，从顺手的终端开始。
+    repo: https://github.com/GaryChangCN/HarmoSail
+    art: terminal
+  - name: Harlgram
+    label: HARMONYOS / TELEGRAM
+    summary: 面向 HarmonyOS NEXT 的原生 Telegram 客户端。
+    repo: https://github.com/GaryChangCN/harlgram
+    art: message
