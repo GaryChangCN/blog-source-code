@@ -1,0 +1,12 @@
+<article class="reading">
+  <header class="page-head">
+    <p class="eyebrow"><%= is_post() ? 'JOURNAL / ARTICLE' : 'PERSONAL SITE' %></p>
+    <h1><%= page.title %></h1>
+    <% if (is_post()) { %><time datetime="<%= date_xml(page.date) %>"><%= date(page.date) %></time><% } %>
+  </header>
+  <div class="prose"><%- page.content %></div>
+  <% if (page.tags && page.tags.length) { %>
+    <ul class="tags" aria-label="文章标签"><% page.tags.each((tag) => { %><li><a href="<%= url_for(tag.path) %>"><%= tag.name %></a></li><% }); %></ul>
+  <% } %>
+  <% if (is_post()) { %><p class="return"><a href="<%= url_for('/archives/') %>">← 返回文章归档</a></p><% } %>
+</article>
