@@ -1,0 +1,47 @@
+<% if (page.current === 1 || !page.current) { %>
+<section class="hero" aria-labelledby="intro">
+  <div class="hero-copy">
+    <p class="eyebrow"><span class="accent-dot"></span> PERSONAL SITE <span class="muted">/</span> 开发者笔记</p>
+    <h1 id="intro">Gary Chang<span>.</span></h1>
+    <p class="hero-lead">做 Web，也做移动端。</p>
+    <p class="hero-description">这里是我的自留地。记录 Web 前端、Android、iOS 和 HarmonyOS 的开发实践，也放一些我正在做的开源项目。</p>
+    <div class="hero-links"><a class="button" href="#projects">看开源项目 <span aria-hidden="true">↓</span></a><a class="text-link" href="<%= url_for('/archives/') %>">翻翻旧文章 <span aria-hidden="true">↗︎</span></a></div>
+  </div>
+  <div class="hero-art" aria-hidden="true">
+    <svg viewBox="0 0 360 300" fill="none" role="presentation" focusable="false">
+      <defs><pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M22 0H0V22" fill="none" stroke="currentColor" stroke-opacity=".17"/></pattern></defs>
+      <rect x="35" y="18" width="290" height="264" rx="3" fill="url(#grid)"/>
+      <circle cx="180" cy="150" r="114" stroke="#9fb4af" stroke-opacity=".6" stroke-dasharray="3 7"/>
+      <circle cx="180" cy="150" r="86" stroke="#9fb4af" stroke-opacity=".35"/>
+      <path d="M35 150h290M180 18v264" stroke="#9fb4af" stroke-opacity=".54" stroke-dasharray="4 7"/>
+      <path d="M180 58l97 96-97 92-95-92z" fill="#202d2d" stroke="#87a39e" stroke-width="1.5"/>
+      <path d="M109 152h44l17-28 23 57 17-28h41" stroke="#f4d28c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="251" cy="153" r="5" fill="#f4d28c"/>
+      <circle cx="35" cy="150" r="3" fill="#a2c1b8"/><circle cx="324" cy="150" r="3" fill="#a2c1b8"/>
+      <text x="47" y="45">01 / WEB</text><text x="227" y="266">02 / MOBILE</text>
+    </svg>
+  </div>
+</section>
+<section class="home-section" id="projects" aria-labelledby="projects-heading">
+  <div class="section-head"><div><p class="eyebrow">01 / SIDE PROJECTS</p><h2 id="projects-heading">开源项目</h2></div><a class="text-link" href="https://github.com/GaryChangCN?tab=repositories">全部仓库 <span aria-hidden="true">↗︎</span></a></div>
+  <div class="project-grid">
+    <% theme.projects.forEach((project) => { %>
+    <article class="project project--<%= project.art %>">
+      <div class="project-art" aria-hidden="true">
+        <% if (project.art === 'terminal') { %>
+          <svg viewBox="0 0 180 100" fill="none" focusable="false"><rect x="27" y="17" width="126" height="66" rx="8"/><path d="M28 33h125M43 25h1m9 0h1m9 0h1m-10 23 10 8-10 8m19 1h20"/></svg>
+        <% } else { %>
+          <svg viewBox="0 0 180 100" fill="none" focusable="false"><circle cx="90" cy="50" r="35"/><path d="m66 48 47-17-10 40-14-12-8 8 2-14 17-14-22 12z"/><path d="M45 27h18m57 46h15"/></svg>
+        <% } %>
+      </div>
+      <div class="project-body"><p class="eyebrow"><%= project.label %></p><h3><%= project.name %></h3><p><%= project.summary %></p><a class="text-link" href="<%= project.repo %>">GitHub 仓库 <span aria-hidden="true">↗︎</span><span class="sr-only">：<%= project.name %></span></a></div>
+    </article>
+    <% }); %>
+  </div>
+</section>
+<% } %>
+<section class="home-section" aria-labelledby="post-heading">
+  <div class="section-head"><div><p class="eyebrow">02 / JOURNAL</p><<%= page.current > 1 ? 'h1' : 'h2' %> id="post-heading">文章笔记</<%= page.current > 1 ? 'h1' : 'h2' %>></div><a class="text-link" href="<%= url_for('/archives/') %>">完整归档 <span aria-hidden="true">↗︎</span></a></div>
+  <%- partial('post-list', { posts: page.current > 1 ? page.posts : page.posts.limit(6) }) %>
+  <% if (page.current > 1) { %><%- partial('pagination') %><% } %>
+</section>
