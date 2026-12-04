@@ -1,10 +1,10 @@
 <ul class="post-list">
 <% posts.each((post) => { const tags = post.tags ? post.tags.limit(2).toArray() : []; %>
   <li>
-    <time datetime="<%= date_xml(post.date) %>"><%= date(post.date) %></time>
+    <time datetime="<%= notebook_date(post) %>"><%= notebook_date(post) %></time>
     <a class="post-title" href="<%= url_for(post.path) %>"><%= post.title %></a>
     <% if (tags.length) { %><span class="row-tags"><%= tags.map(tag => tag.name).join(' · ') %></span><% } %>
-    <span class="row-arrow" aria-hidden="true">↗︎</span>
+    <span class="row-arrow" aria-hidden="true">→</span>
   </li>
 <% }); %>
 </ul>
