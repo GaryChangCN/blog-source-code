@@ -1,0 +1,8 @@
+<header class="page-head"><p class="eyebrow">JOURNAL / SEARCH</p><h1>搜索文章</h1><p>在本地索引里查找标题、标签和分类。</p></header>
+<form class="search" id="article-search" role="search" data-index="<%= url_for('/article-index.json') %>" hidden>
+  <label for="q">搜索关键词</label>
+  <div class="search-controls"><input id="q" name="q" type="search" maxlength="100" placeholder="例如 viewport、CSS、Vue"><button type="submit">搜索</button></div>
+</form>
+<p class="search-status" id="search-status" role="status">也可以从 <a href="<%= url_for('/archives/') %>">文章归档</a> 查找。</p>
+<ul class="post-list" id="search-results"></ul>
+<script src="<%= url_for('/assets/notebook-search.js') %>" defer></script>

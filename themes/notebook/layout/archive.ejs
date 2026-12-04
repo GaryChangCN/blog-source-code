@@ -1,0 +1,7 @@
+<header class="page-head">
+  <p class="eyebrow">JOURNAL / ARCHIVE</p>
+  <h1><%= is_tag() ? '标签：' + page.tag : is_category() ? '分类：' + page.category : page.year ? page.year + ' 年归档' : '文章归档' %></h1>
+  <p>按时间浏览开发笔记。也可以查看<a href="<%= url_for('/categories/') %>">分类</a>、<a href="<%= url_for('/tags/') %>">标签</a>，或<a href="<%= url_for('/search/') %>">按标题与标签搜索</a>。</p>
+</header>
+<%- partial('post-list', { posts: page.posts }) %>
+<%- partial('pagination') %>

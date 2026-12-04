@@ -1,0 +1,48 @@
+<% const firstPage = page.current === 1 || !page.current;
+const topics = [['CSS', '/tags/css/'], ['JavaScript', '/tags/javascript/'], ['Vue', '/tags/vue/'], ['Node.js', '/tags/node-js/']]; %>
+<% if (firstPage) { %>
+<section class="editorial" aria-labelledby="intro">
+  <div class="editorial-copy">
+    <p class="eyebrow"><span class="accent-dot"></span> GARY CHANG / 技术博客</p>
+    <h1 id="intro">GaryChang 的自留地</h1>
+    <p>这里记录我做开发时遇到的问题、拆解过的概念，以及写来验证想法的小实验。</p>
+    <div class="hero-links"><a class="button" href="#articles">浏览文章 <span aria-hidden="true">↓</span></a><a class="text-link" href="<%= url_for('/search/') %>">搜索文章 <span aria-hidden="true">→</span></a></div>
+  </div>
+  <article class="featured" aria-labelledby="featured-title">
+    <div class="featured-top"><p class="eyebrow">01 / 归档选读</p><span aria-hidden="true">[ CSS ]</span></div>
+    <h2 id="featured-title"><a href="<%= url_for('/2016/09/04/viewport/') %>">viewport 详解</a></h2>
+    <p>把布局视口、视觉视口和移动端页面适配放在一起讲清楚。</p>
+    <time datetime="2016-09-04">2016.09.04</time>
+  </article>
+</section>
+<nav class="topics-bar" aria-label="按主题浏览">
+  <span class="eyebrow">按主题浏览</span>
+  <% topics.forEach(([name, href]) => { %><a href="<%= url_for(href) %>"><%= name %></a><% }); %>
+  <a href="<%= url_for('/tags/') %>">全部标签 <span aria-hidden="true">→</span></a>
+</nav>
+<% } %>
+<section class="home-section" id="articles" aria-labelledby="post-heading">
+  <div class="section-head"><div><p class="eyebrow">02 / ARTICLES</p><<%= page.current > 1 ? 'h1' : 'h2' %> id="post-heading">文章列表</<%= page.current > 1 ? 'h1' : 'h2' %>></div><a class="text-link" href="<%= url_for('/archives/') %>">完整归档 <span aria-hidden="true">→</span></a></div>
+  <%- partial('post-list', { posts: page.current > 1 ? page.posts : page.posts.limit(10) }) %>
+  <% if (page.current > 1) { %><%- partial('pagination') %><% } %>
+</section>
+
+<% if (firstPage) { %>
+<section class="home-section" id="projects" aria-labelledby="projects-heading">
+  <div class="section-head"><div><p class="eyebrow">03 / SIDE PROJECTS</p><h2 id="projects-heading">开发中的项目</h2></div><a class="text-link" href="https://github.com/GaryChangCN?tab=repositories">全部仓库 <span aria-hidden="true">→</span></a></div>
+  <div class="project-grid">
+    <% theme.projects.forEach((project) => { %>
+    <article class="project project--<%= project.art %>">
+      <div class="project-art" aria-hidden="true">
+        <% if (project.art === 'terminal') { %>
+          <svg viewBox="0 0 180 100" fill="none" focusable="false"><rect x="27" y="17" width="126" height="66" rx="8"/><path d="M28 33h125M43 25h1m9 0h1m9 0h1m-10 23 10 8-10 8m19 1h20"/></svg>
+        <% } else { %>
+          <svg viewBox="0 0 180 100" fill="none" focusable="false"><circle cx="90" cy="50" r="35"/><path d="m66 48 47-17-10 40-14-12-8 8 2-14 17-14-22 12z"/><path d="M45 27h18m57 46h15"/></svg>
+        <% } %>
+      </div>
+      <div class="project-body"><p class="eyebrow"><%= project.label %></p><h3><%= project.name %></h3><p><%= project.summary %></p><a class="text-link" href="<%= project.repo %>">GitHub 仓库 <span aria-hidden="true">→</span><span class="sr-only">：<%= project.name %></span></a></div>
+    </article>
+    <% }); %>
+  </div>
+</section>
+<% } %>

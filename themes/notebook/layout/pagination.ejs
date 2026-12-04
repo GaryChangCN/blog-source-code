@@ -1,0 +1,7 @@
+<% if (page.total > 1) { %>
+<nav class="pagination" aria-label="文章翻页">
+  <% if (page.prev_link) { %><a href="<%= url_for(page.prev_link) %>">← 上一页</a><% } %>
+  <span aria-current="page"><%= page.current %> / <%= page.total %></span>
+  <% if (page.next_link) { %><a href="<%= url_for(page.next_link) %>">下一页 →</a><% } %>
+</nav>
+<% } %>
