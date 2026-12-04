@@ -3,7 +3,7 @@ const label = page.title || (is_archive() ? '文章归档' : is_tag() ? '标签�
 const siteTitle = home ? config.title : label + ' · ' + config.title;
 const canonical = new URL((page.path || '').replace(/(^|\/)index\.html$/, '$1'), config.url + '/').href;
 const description = page.description || config.description;
-const nav = [['/archives/', '文章'], ['/#projects', '项目'], ['/about/', '关于'], ['/search/', '搜索']]; %>
+const nav = [['/archives/', '归档'], ['/tags/', '标签'], ['/search/', '搜索'], ['/about/', '关于']]; %>
 <!doctype html>
 <html lang="zh-CN">
 <head>
@@ -35,7 +35,7 @@ const nav = [['/archives/', '文章'], ['/#projects', '项目'], ['/about/', '�
   <main class="wrap" id="content"><%- body %></main>
   <footer class="footer wrap">
     <span>Gary Chang <span aria-hidden="true">/</span> 的自留地</span>
-    <div><a href="<%= url_for('/archives/') %>">文章归档</a><a href="https://github.com/GaryChangCN">GitHub ↗︎</a></div>
+    <div><a href="<%= url_for('/archives/') %>">文章归档</a><a href="https://github.com/GaryChangCN">GitHub →</a></div>
   </footer>
 </body>
 </html>
